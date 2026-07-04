@@ -1,0 +1,127 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body { background: #f1f5f9; color: #1e293b; }
+
+.hidden { display: none !important; }
+
+/* ---------- LOGIN ---------- */
+#login-screen {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f766e, #134e4a);
+}
+.login-box {
+  background: #fff;
+  padding: 40px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.login-box h1 { margin-bottom: 5px; color: #0f766e; }
+.subtitle { color: #64748b; margin-bottom: 20px; font-size: 14px; }
+.login-box input {
+  width: 100%; padding: 10px; margin-bottom: 12px;
+  border: 1px solid #cbd5e1; border-radius: 6px;
+}
+.login-box button {
+  width: 100%; padding: 10px; background: #0f766e; color: #fff;
+  border: none; border-radius: 6px; cursor: pointer; font-weight: bold;
+}
+.login-box button:hover { background: #0d5c56; }
+.hint { font-size: 12px; color: #94a3b8; margin-top: 10px; }
+.error { color: #dc2626; font-size: 13px; margin-top: 8px; }
+.success { color: #16a34a; font-size: 13px; margin-top: 8px; }
+.hint a { color: #0f766e; font-weight: bold; text-decoration: none; }
+.hint a:hover { text-decoration: underline; }
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  background: #0f766e; color: #fff;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 30px;
+}
+.navbar #welcome-user { margin-right: 15px; }
+.logout-btn {
+  background: #fff; color: #0f766e; border: none; padding: 8px 14px;
+  border-radius: 6px; cursor: pointer; font-weight: bold;
+}
+
+.container { padding: 25px 30px; }
+
+/* ---------- SUMMARY CARDS ---------- */
+.summary-cards {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 25px;
+}
+.card {
+  background: #fff; padding: 20px; border-radius: 10px; text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.card h3 { font-size: 26px; color: #0f766e; }
+.card p { color: #64748b; font-size: 13px; margin-top: 4px; }
+.card.warning h3 { color: #dc2626; }
+
+/* ---------- TABS ---------- */
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn {
+  background: #e2e8f0; border: none; padding: 10px 18px; border-radius: 6px;
+  cursor: pointer; font-weight: 500;
+}
+.tab-btn.active { background: #0f766e; color: #fff; }
+.add-btn { background: #16a34a !important; color: #fff; margin-left: auto; }
+
+/* ---------- FORM ---------- */
+.drug-form {
+  background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.form-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 15px;
+}
+.drug-form input {
+  padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px;
+}
+.drug-form button {
+  padding: 10px 18px; border: none; border-radius: 6px; cursor: pointer;
+  font-weight: bold; margin-right: 8px;
+}
+.drug-form button:first-of-type { background: #0f766e; color: #fff; }
+.cancel-btn { background: #e2e8f0; color: #1e293b; }
+
+/* ---------- TABLE ---------- */
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+thead { background: #0f766e; color: #fff; }
+th, td { padding: 12px 15px; text-align: left; font-size: 14px; }
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr:hover { background: #f0fdfa; }
+
+.action-btn {
+  border: none; padding: 6px 10px; border-radius: 5px; cursor: pointer;
+  font-size: 12px; margin-right: 5px; color: #fff;
+}
+.edit-btn { background: #2563eb; }
+.delete-btn { background: #dc2626; }
+.order-btn { background: #d97706; }
+
+.low-stock-badge { color: #dc2626; font-weight: bold; }
+.expired-badge { color: #fff; background: #dc2626; padding: 3px 8px; border-radius: 5px; font-size: 12px; }
+.soon-badge { color: #fff; background: #d97706; padding: 3px 8px; border-radius: 5px; font-size: 12px; }
+.ok-badge { color: #fff; background: #16a34a; padding: 3px 8px; border-radius: 5px; font-size: 12px; }
+
+/* ---------- MODAL ---------- */
+.modal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;
+}
+.modal-box {
+  background: #fff; padding: 25px; border-radius: 10px; width: 300px; text-align: center;
+}
+.modal-box input {
+  width: 100%; padding: 10px; margin: 12px 0; border: 1px solid #cbd5e1; border-radius: 6px;
+}
+.modal-box button {
+  padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin: 4px;
+}
+.modal-box button:first-of-type { background: #0f766e; color: #fff; }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Drug Inventory Management System</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen">
+    <div class="login-box">
+      <h1>💊 Drug Inventory</h1>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form-box">
+        <p class="subtitle">Login to continue</p>
+        <input type="text" id="login-username" placeholder="Username">
+        <input type="password" id="login-password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p id="login-error" class="error"></p>
+        <p class="hint">Don't have an account?
+          <a href="#" onclick="toggleAuth('signup'); return false;">Sign Up</a>
+        </p>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signup-form-box" class="hidden">
+        <p class="subtitle">Create a new account</p>
+        <input type="text" id="signup-username" placeholder="Choose a username">
+        <input type="password" id="signup-password" placeholder="Choose a password (min 4 chars)">
+        <input type="password" id="signup-confirm" placeholder="Confirm password">
+        <button onclick="signup()">Sign Up</button>
+        <p id="signup-error" class="error"></p>
+        <p id="signup-success" class="success"></p>
+        <p class="hint">Already have an account?
+          <a href="#" onclick="toggleAuth('login'); return false;">Login</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD -->
+  <div id="dashboard-screen" class="screen hidden">
+    <nav class="navbar">
+      <h2>💊 Drug Inventory Management System</h2>
+      <div>
+        <span id="welcome-user"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="container">
+
+      <!-- Summary cards -->
+      <div class="summary-cards">
+        <div class="card"><h3 id="total-drugs">0</h3><p>Total Drugs</p></div>
+        <div class="card"><h3 id="total-units">0</h3><p>Total Units</p></div>
+        <div class="card"><h3 id="total-value">$0</h3><p>Inventory Value</p></div>
+        <div class="card warning"><h3 id="low-stock-count">0</h3><p>Low Stock Items</p></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('all')">All Drugs</button>
+        <button class="tab-btn" onclick="switchTab('low')">Low Stock</button>
+        <button class="tab-btn" onclick="switchTab('expiry')">Expiry Tracker</button>
+        <button class="tab-btn add-btn" onclick="openAddForm()">+ Add Drug</button>
+      </div>
+
+      <!-- Add/Edit form (hidden by default) -->
+      <div id="drug-form" class="drug-form hidden">
+        <h3 id="form-title">Add New Drug</h3>
+        <input type="hidden" id="drug-id">
+        <div class="form-grid">
+          <input type="text" id="f-name" placeholder="Drug name">
+          <input type="text" id="f-category" placeholder="Category">
+          <input type="number" id="f-quantity" placeholder="Quantity">
+          <input type="number" step="0.01" id="f-price" placeholder="Price per unit">
+          <input type="date" id="f-expiry">
+          <input type="text" id="f-supplier" placeholder="Supplier">
+        </div>
+        <button onclick="saveDrug()">Save</button>
+        <button class="cancel-btn" onclick="closeForm()">Cancel</button>
+      </div>
+
+      <!-- All drugs table -->
+      <div id="tab-all" class="tab-content">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Qty</th><th>Price</th><th>Expiry</th><th>Supplier</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="drugs-table-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Low stock table -->
+      <div id="tab-low" class="tab-content hidden">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>Qty Remaining</th><th>Supplier</th></tr></thead>
+          <tbody id="low-stock-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Expiry tracker table -->
+      <div id="tab-expiry" class="tab-content hidden">
+        <table>
+          <thead><tr><th>Name</th><th>Expiry Date</th><th>Days Left</th><th>Status</th></tr></thead>
+          <tbody id="expiry-body"></tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div id="order-modal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="order-drug-name"></h3>
+      <input type="hidden" id="order-drug-id">
+      <input type="number" id="order-qty" placeholder="Quantity to order">
+      <button onclick="placeOrder()">Place Order</button>
+      <button class="cancel-btn" onclick="closeOrderModal()">Cancel</button>
+      <p id="order-error" class="error"></p>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
